@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+  <title>Luxe Lab — Noir Chrome</title>
+
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+
+
+  <style>
+
+
+
+    * {
+
+      margin: 0;
+
+      padding: 0;
+
+      box-sizing: border-box;
+
+    }
+
+
+
+    :root {
+
+      --black: #030303;
+
+      --black-soft: #090909;
+
+      --graphite: #111111;
+
+      --silver: #cfcfcf;
+
+      --silver-light: #f4f4f4;
+
+      --silver-dark: #777777;
+
+      --border: rgba(220,220,220,.25);
+
+    }
+
+
+
+    body {
+
+      background:
+
+        radial-gradient(
+
+          circle at 50% 0%,
+
+          rgba(255,255,255,.07),
+
+          transparent 35%
+
+        ),
+
+        #030303;
+
+
+
+      color: var(--silver-light);
+
+      font-family: 'Inter', sans-serif;
+
+      min-height: 100vh;
+
+      overflow-x: hidden;
+
+    }
+
+
+
+    /* =========================
+
+      NAVBAR
+
+    ========================= */
+
+
+
+    nav {
+
+      height: 80px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      padding: 0 7%;
+
+      border-bottom: 1px solid rgba(255,255,255,.08);
+
+
+
+      background: rgba(0,0,0,.72);
+
+      backdrop-filter: blur(20px);
+
+
+
+      position: sticky;
+
+      top: 0;
+
+      z-index: 100;
+
+    }
+
+
+
+    .logo {
+
+      font-family: 'Cormorant Garamond', serif;
+
+      font-size: 30px;
+
+      letter-spacing: 8px;
+
+
+
+      background: linear-gradient(
+
+        120deg,
+
+        #777,
+
+        #fff,
+
+        #999,
+
+        #fff
+
+      );
+
+
+
+      -webkit-background-clip: text;
+
+      -webkit-text-fill-color: transparent;
+
+
+
+      font-weight: 600;
+
+    }
+
+
+
+    .nav-links {
+
+      display: flex;
+
+      gap: 42px;
+
+    }
+
+
+
+    .nav-links a {
+
+      color: #999;
+
+      text-decoration: none;
+
+      font-size: 11px;
+
+      letter-spacing: 3px;
+
+      text-transform: uppercase;
+
+      transition: .3s;
+
+    }
+
+
+
+    .nav-links a:hover {
+
+      color: white;
+
+    }
+
+
+
+    .collection {
+
+      border: 1px solid var(--border);
+
+      padding: 12px 22px;
+
+      border-radius: 40px;
+
+
+
+      color: white;
+
+      text-decoration: none;
+
+
+
+      font-size: 10px;
+
+      letter-spacing: 2px;
+
+      text-transform: uppercase;
+
+
+
+      transition: .4s;
+
+    }
+
+
+
+    .collection:hover {
+
+      background: white;
+
+      color: black;
+
+    }
+
+
+
+
+
+    /* =========================
+
+      HERO
+
+    ========================= */
+
+
+
+    .hero {
+
+      text-align: center;
+
+      padding: 110px 20px 80px;
+
+      position: relative;
+
+    }
+
+
+
+    .hero::before {
+
+      content: "";
+
+      position: absolute;
+
+      width: 600px;
+
+      height: 300px;
+
+
+
+      background: radial-gradient(
+
+        ellipse,
+
+        rgba(255,255,255,.08),
+
+        transparent 70%
+
+      );
+
+
+
+      filter: blur(30px);
+
+      top: 0;
+
+      left: 50%;
+
+      transform: translateX(-50%);
+
+
+
+      pointer-events: none;
+
+    }
+
+
+
+    .eyebrow {
+
+      font-size: 10px;
+
+      letter-spacing: 6px;
+
+      color: #888;
+
+      text-transform: uppercase;
+
+      margin-bottom: 25px;
+
+    }
+
+
+
+    .hero h1 {
+
+      font-family: 'Cormorant Garamond', serif;
+
+
+
+      font-size: clamp(70px, 12vw, 150px);
+
+
+
+      font-weight: 400;
+
+      letter-spacing: 10px;
+
+      line-height: .8;
+
+
+
+      background: linear-gradient(
+
+        110deg,
+
+        #777,
+
+        #fff,
+
+        #bdbdbd,
+
+        #fff,
+
+        #666
+
+      );
+
+
+
+      -webkit-background-clip: text;
+
+      -webkit-text-fill-color: transparent;
+
+
+
+      text-shadow:
+
+        0 0 40px rgba(255,255,255,.15);
+
+    }
+
+
+
+    .subtitle {
+
+      margin-top: 35px;
+
+
+
+      font-size: 12px;
+
+      letter-spacing: 7px;
+
+      color: #aaa;
+
+
+
+      text-transform: uppercase;
+
+    }
+
+
+
+    .collaborator {
+
+      margin-top: 30px;
+
+      color: #666;
+
+      font-size: 10px;
+
+      letter-spacing: 4px;
+
+      text-transform: uppercase;
+
+    }
+
+
+
+    .collaborator strong {
+
+      color: #ddd;
+
+      font-weight: 400;
+
+    }
+
+
+
+
+
+    /* =========================
+
+      STATS
+
+    ========================= */
+
+
+
+    .stats {
+
+      width: 86%;
+
+      max-width: 1100px;
+
+
+
+      margin: 0 auto 70px;
+
+
+
+      border: 1px solid var(--border);
+
+      border-radius: 18px;
+
+
+
+      display: grid;
+
+      grid-template-columns: repeat(4,1fr);
+
+
+
+      background: rgba(255,255,255,.015);
+
+      backdrop-filter: blur(15px);
+
+
+
+      overflow: hidden;
+
+    }
+
+
+
+    .stat {
+
+      padding: 28px 15px;
+
+      text-align: center;
+
+
+
+      border-right: 1px solid rgba(255,255,255,.1);
+
+    }
+
+
+
+    .stat:last-child {
+
+      border-right: none;
+
+    }
+
+
+
+    .stat-icon {
+
+      font-size: 17px;
+
+      color: #ddd;
+
+      margin-bottom: 10px;
+
+    }
+
+
+
+    .stat span {
+
+      display: block;
+
+      color: #777;
+
+      font-size: 9px;
+
+      letter-spacing: 3px;
+
+      text-transform: uppercase;
+
+    }
+
+
+
+    .stat strong {
+
+      display: block;
+
+      margin-top: 7px;
+
+
+
+      font-family: 'Cormorant Garamond', serif;
+
+
+
+      font-size: 25px;
+
+      font-weight: 400;
+
+
+
+      color: white;
+
+    }
+
+
+
+
+
+    /* =========================
+
+      PROMPT CARD
+
+    ========================= */
+
+
+
+    .prompt-container {
+
+      width: 86%;
+
+      max-width: 1100px;
+
+      margin: auto;
+
+    }
+
+
+
+    .prompt-card {
+
+
+
+      position: relative;
+
+
+
+      min-height: 430px;
+
+
+
+      border: 1px solid rgba(255,255,255,.28);
+
+      border-radius: 20px;
+
+
+
+      background:
+
+        linear-gradient(
+
+          120deg,
+
+          rgba(255,255,255,.025),
+
+          rgba(0,0,0,.8)
+
+        );
+
+
+
+      overflow: hidden;
+
+
+
+      display: flex;
+
+      align-items: center;
+
+
+
+      box-shadow:
+
+        0 30px 80px rgba(0,0,0,.8);
+
+    }
+
+
+
+    /* efeito metálico */
+
+
+
+    .prompt-card::after {
+
+
+
+      content: "";
+
+
+
+      position: absolute;
+
+
+
+      width: 500px;
+
+      height: 700px;
+
+
+
+      right: -150px;
+
+      top: -100px;
+
+
+
+      background:
+
+        linear-gradient(
+
+          125deg,
+
+          transparent 25%,
+
+          rgba(255,255,255,.08),
+
+          rgba(255,255,255,.25),
+
+          rgba(255,255,255,.04),
+
+          transparent 65%
+
+        );
+
+
+
+      transform: rotate(15deg);
+
+
+
+      filter: blur(12px);
+
+
+
+      pointer-events: none;
+
+    }
+
+
+
+    .prompt-content {
+
+      padding: 60px;
+
+      width: 55%;
+
+      position: relative;
+
+      z-index: 2;
+
+    }
+
+
+
+    .number {
+
+      color: #666;
+
+      font-size: 10px;
+
+      letter-spacing: 4px;
+
+      margin-bottom: 30px;
+
+    }
+
+
+
+    .prompt-content h2 {
+
+
+
+      font-family: 'Cormorant Garamond', serif;
+
+
+
+      font-size: clamp(48px, 6vw, 76px);
+
+
+
+      font-weight: 400;
+
+
+
+      line-height: .9;
+
+
+
+      letter-spacing: 2px;
+
+
+
+      color: white;
+
+
+
+      margin-bottom: 30px;
+
+    }
+
+
+
+    .line {
+
+      width: 50px;
+
+      height: 1px;
+
+      background: #aaa;
+
+      margin-bottom: 25px;
+
+    }
+
+
+
+    .description {
+
+      max-width: 450px;
+
+
+
+      color: #999;
+
+
+
+      font-family: 'Cormorant Garamond', serif;
+
+
+
+      font-size: 18px;
+
+
+
+      line-height: 1.7;
+
+    }
+
+
+
+    /* =========================
+
+      COPY BUTTON
+
+    ========================= */
+
+
+
+    .copy-btn {
+
+
+
+      margin-top: 35px;
+
+
+
+      background: transparent;
+
+
+
+      border: 1px solid rgba(255,255,255,.45);
+
+
+
+      color: white;
+
+
+
+      padding: 16px 30px;
+
+
+
+      font-size: 10px;
+
+
+
+      letter-spacing: 3px;
+
+
+
+      cursor: pointer;
+
+
+
+      transition: .4s;
+
+
+
+      text-transform: uppercase;
+
+    }
+
+
+
+    .copy-btn:hover {
+
+
+
+      background: white;
+
+
+
+      color: black;
+
+
+
+      box-shadow:
+
+        0 0 35px rgba(255,255,255,.2);
+
+    }
+
+
+
+
+
+    /* =========================
+
+      METAL VISUAL
+
+    ========================= */
+
+
+
+    .chrome {
+
+
+
+      position: absolute;
+
+
+
+      right: 0;
+
+      top: 0;
+
+
+
+      width: 45%;
+
+      height: 100%;
+
+
+
+      background:
+
+
+
+        radial-gradient(
+
+          ellipse at 60% 40%,
+
+          rgba(255,255,255,.35),
+
+          transparent 25%
+
+        ),
+
+
+
+        linear-gradient(
+
+          120deg,
+
+          #050505,
+
+          #252525,
+
+          #050505,
+
+          #777,
+
+          #111,
+
+          #000
+
+        );
+
+
+
+      opacity: .65;
+
+
+
+      filter: contrast(1.3);
+
+    }
+
+
+
+    .chrome::before {
+
+
+
+      content: "";
+
+
+
+      position: absolute;
+
+
+
+      width: 120%;
+
+      height: 40px;
+
+
+
+      background: rgba(255,255,255,.3);
+
+
+
+      transform:
+
+        rotate(-35deg)
+
+        translateY(180px);
+
+
+
+      filter: blur(25px);
+
+    }
+
+
+
+
+
+    /* =========================
+
+      FEATURES
+
+    ========================= */
+
+
+
+    .features {
+
+
+
+      width: 86%;
+
+      max-width: 1100px;
+
+
+
+      margin: 25px auto 60px;
+
+
+
+      display: grid;
+
+
+
+      grid-template-columns:
+
+        repeat(4,1fr);
+
+
+
+      border: 1px solid rgba(255,255,255,.1);
+
+
+
+      border-radius: 18px;
+
+
+
+      overflow: hidden;
+
+    }
+
+
+
+    .feature {
+
+
+
+      text-align: center;
+
+
+
+      padding: 25px;
+
+
+
+      border-right: 1px solid rgba(255,255,255,.08);
+
+    }
+
+
+
+    .feature:last-child {
+
+      border-right: none;
+
+    }
+
+
+
+    .feature-icon {
+
+      font-size: 20px;
+
+      margin-bottom: 10px;
+
+    }
+
+
+
+    .feature span {
+
+
+
+      color: #777;
+
+
+
+      font-size: 9px;
+
+
+
+      letter-spacing: 3px;
+
+
+
+      text-transform: uppercase;
+
+    }
+
+
+
+
+
+    /* =========================
+
+      FOOTER
+
+    ========================= */
+
+
+
+    footer {
+
+
+
+      padding: 30px 7%;
+
+
+
+      display: flex;
+
+
+
+      justify-content: space-between;
+
+
+
+      border-top: 1px solid rgba(255,255,255,.08);
+
+
+
+      color: #555;
+
+
+
+      font-size: 9px;
+
+
+
+      letter-spacing: 3px;
+
+
+
+      text-transform: uppercase;
+
+    }
+
+
+
+
+
+    /* =========================
+
+      MOBILE
+
+    ========================= */
+
+
+
+    @media(max-width:700px) {
+
+
+
+      nav {
+
+        padding: 0 5%;
+
+      }
+
+
+
+      .nav-links {
+
+        display: none;
+
+      }
+
+
+
+      .hero {
+
+        padding: 80px 20px 60px;
+
+      }
+
+
+
+      .hero h1 {
+
+        font-size: 58px;
+
+        letter-spacing: 5px;
+
+      }
+
+
+
+      .subtitle {
+
+        font-size: 9px;
+
+        letter-spacing: 4px;
+
+      }
+
+
+
+      .stats,
+
+      .features {
+
+        grid-template-columns: repeat(2,1fr);
+
+      }
+
+
+
+      .stat:nth-child(2) {
+
+        border-right: none;
+
+      }
+
+
+
+      .stat:nth-child(-n+2) {
+
+        border-bottom: 1px solid rgba(255,255,255,.1);
+
+      }
+
+
+
+      .prompt-card {
+
+        min-height: 600px;
+
+        align-items: flex-start;
+
+      }
+
+
+
+      .prompt-content {
+
+        width: 100%;
+
+        padding: 40px 30px;
+
+      }
+
+
+
+      .chrome {
+
+        width: 100%;
+
+        height: 45%;
+
+        top: auto;
+
+        bottom: 0;
+
+      }
+
+
+
+      .prompt-content h2 {
+
+        font-size: 55px;
+
+      }
+
+
+
+      footer {
+
+        flex-direction: column;
+
+        gap: 15px;
+
+        text-align: center;
+
+      }
+
+    }
+
+
+
+  </style>
+
+</head>
+
+
+
+<body>
+
+
+
+  <!-- NAV -->
+
+
+
+  <nav>
+
+
+
+    <div class="logo">
+
+      LL
+
+    </div>
+
+
+
+    <div class="nav-links">
+
+
+
+      <a href="#">Home</a>
+
+      <a href="#">Prompts</a>
+
+      <a href="#">Exclusivos</a>
+
+      <a href="#">Sobre</a>
+
+
+
+    </div>
+
+
+
+    <a href="#" class="collection">
+
+      ✦ Collection
+
+    </a>
+
+
+
+  </nav>
+
+
+
+
+
+  <!-- HERO -->
+
+
+
+  <section class="hero">
+
+
+
+    <div class="eyebrow">
+
+      Curated Digital Collection
+
+    </div>
+
+
+
+    <h1>
+
+      LUXE LAB
+
+    </h1>
+
+
+
+    <div class="subtitle">
+
+      Noir Chrome
+
+    </div>
+
+
+
+    <div class="collaborator">
+
+      Colaboradora
+
+      <strong>@VUU_EMMY</strong>
+
+    </div>
+
+
+
+  </section>
+
+
+
+
+
+  <!-- STATS -->
+
+
+
+  <section class="stats">
+
+
+
+    <div class="stat">
+
+      <div class="stat-icon">✦</div>
+
+      <span>Exclusivos</span>
+
+      <strong>100+</strong>
+
+    </div>
+
+
+
+    <div class="stat">
+
+      <div class="stat-icon">◇</div>
+
+      <span>Qualidade</span>
+
+      <strong>8K+</strong>
+
+    </div>
+
+
+
+    <div class="stat">
+
+      <div class="stat-icon">♛</div>
+
+      <span>Curadoria</span>
+
+      <strong>100%</strong>
+
+    </div>
+
+
+
+    <div class="stat">
+
+      <div class="stat-icon">♙</div>
+
+      <span>Acesso</span>
+
+      <strong>VIP</strong>
+
+    </div>
+
+
+
+  </section>
+
+
+
+
+
+  <!-- PROMPT -->
+
+
+
+  <main class="prompt-container">
+
+
+
+    <article class="prompt-card">
+
+
+
+      <div class="prompt-content">
+
+
+
+        <div class="number">
+
+          № 001
+
+        </div>
+
+
+
+        <h2>
+
+          PROMPT<br>
+
+          REALISTA
+
+        </h2>
+
+
+
+        <div class="line"></div>
+
+
+
+        <p class="description">
+
+          Crie uma imagem ultra-realista,
+
+          com iluminação cinematográfica,
+
+          detalhes naturais da pele,
+
+          sombras suaves, alta definição,
+
+          profundidade de campo e
+
+          aparência profissional.
+
+        </p>
+
+
+
+        <button class="copy-btn">
+
+          ⧉ &nbsp; Copiar Prompt
+
+        </button>
+
+
+
+      </div>
+
+
+
+      <div class="chrome"></div>
+
+
+
+    </article>
+
+
+
+  </main>
+
+
+
+
+
+  <!-- FEATURES -->
+
+
+
+  <section class="features">
+
+
+
+    <div class="feature">
+
+      <div class="feature-icon">◇</div>
+
+      <span>Qualidade Premium</span>
+
+    </div>
+
+
+
+    <div class="feature">
+
+      <div class="feature-icon">♢</div>
+
+      <span>Uso Exclusivo</span>
+
+    </div>
+
+
+
+    <div class="feature">
+
+      <div class="feature-icon">✦</div>
+
+      <span>Curadoria Luxe Lab</span>
+
+    </div>
+
+
+
+    <div class="feature">
+
+      <div class="feature-icon">♡</div>
+
+      <span>Feito com Excelência</span>
+
+    </div>
+
+
+
+  </section>
+
+
+
+
+
+  <!-- FOOTER -->
+
+
+
+  <footer>
+
+
+
+    <span>
+
+      LUXE LAB · NOIR CHROME
+
+    </span>
+
+
+
+    <span>
+
+      © 2026 Todos os direitos reservados
+
+    </span>
+
+
+
+  </footer>
+
+
+
+
+
+  <script>
+
+
+
+    document
+
+      .querySelector('.copy-btn')
+
+      .addEventListener('click', function() {
+
+
+
+        navigator.clipboard.writeText(
+
+          `Crie uma imagem ultra-realista, com iluminação cinematográfica, detalhes naturais da pele, sombras suaves, alta definição, profundidade de campo e aparência profissional.`
+
+        );
+
+
+
+        this.innerHTML = "✓ PROMPT COPIADO";
+
+
+
+        setTimeout(() => {
+
+          this.innerHTML = "⧉ COPIAR PROMPT";
+
+        }, 1800);
+
+
+
+      });
+
+
+
+  </script>
+
+
+
+</body>
+
+</html>
