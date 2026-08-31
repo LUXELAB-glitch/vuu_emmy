@@ -10,11 +10,13 @@
 
 
 
-<title>Luxe Lab — Black Silver</title>
+<title>LUXE LAB — Black Silver</title>
 
 
 
 <style>
+
+
 
 * {
 
@@ -28,19 +30,9 @@
 
 
 
-:root {
+html {
 
-  --black: #030303;
-
-  --black-soft: #0b0b0b;
-
-  --silver: #c9c9c9;
-
-  --silver-light: #f5f5f5;
-
-  --silver-dark: #777;
-
-  --border: rgba(220,220,220,.25);
+  scroll-behavior: smooth;
 
 }
 
@@ -48,275 +40,121 @@
 
 body {
 
+  background: #030303;
+
+  color: #f2f2f2;
+
+  font-family: Arial, Helvetica, sans-serif;
+
   min-height: 100vh;
+
+}
+
+
+
+/* =========================
+
+  FUNDO
+
+========================= */
+
+
+
+body::before {
+
+  content: "";
+
+  position: fixed;
+
+  inset: 0;
+
+  pointer-events: none;
 
   background:
 
     radial-gradient(
 
-      circle at 50% -10%,
+      circle at 50% 0%,
 
-      rgba(255,255,255,.10),
+      rgba(255,255,255,0.08),
 
       transparent 35%
 
-    ),
-
-    linear-gradient(
-
-      180deg,
-
-      #050505 0%,
-
-      #000 100%
-
     );
 
-
-
-  color: var(--silver-light);
-
-  font-family: Arial, Helvetica, sans-serif;
+  z-index: -1;
 
 }
 
 
 
-.page {
+/* =========================
 
-  width: min(1100px, 92%);
+  HEADER
 
-  margin: auto;
+========================= */
 
-}
 
 
-
-/* HEADER */
-
-
-
-header {
-
-  padding: 30px 0;
-
-  border-bottom: 1px solid rgba(255,255,255,.09);
-
-}
-
-
-
-.top {
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-
-}
-
-
-
-.logo {
-
-  font-family: Georgia, serif;
-
-  font-size: 27px;
-
-  letter-spacing: 5px;
-
-
-
-  background: linear-gradient(
-
-    120deg,
-
-    #777,
-
-    #fff,
-
-    #aaa,
-
-    #fff
-
-  );
-
-
-
-  -webkit-background-clip: text;
-
-  background-clip: text;
-
-  color: transparent;
-
-}
-
-
-
-.nav {
-
-  display: flex;
-
-  gap: 35px;
-
-}
-
-
-
-.nav a {
-
-  color: #888;
-
-  text-decoration: none;
-
-  font-size: 10px;
-
-  letter-spacing: 3px;
-
-  text-transform: uppercase;
-
-  transition: .3s;
-
-}
-
-
-
-.nav a:hover {
-
-  color: white;
-
-}
-
-
-
-.collection {
-
-  border: 1px solid #777;
-
-  border-radius: 30px;
-
-  padding: 11px 20px;
-
-
-
-  color: white;
-
-  text-decoration: none;
-
-
-
-  font-size: 9px;
-
-  letter-spacing: 2px;
-
-  text-transform: uppercase;
-
-
-
-  transition: .3s;
-
-}
-
-
-
-.collection:hover {
-
-  background: white;
-
-  color: black;
-
-}
-
-
-
-/* HERO */
-
-
-
-.hero {
+.header {
 
   text-align: center;
 
-  padding: 100px 10px 75px;
+  padding: 65px 20px 35px;
 
 }
 
 
 
-.eyebrow {
-
-  color: #777;
-
-  font-size: 9px;
-
-  letter-spacing: 5px;
-
-  text-transform: uppercase;
-
-}
-
-
-
-.hero h1 {
-
-  margin: 25px 0 18px;
-
-
+.brand {
 
   font-family: Georgia, "Times New Roman", serif;
 
-  font-size: clamp(55px, 10vw, 120px);
+  font-size: 58px;
 
-  font-weight: 400;
+  font-weight: normal;
 
-  letter-spacing: 8px;
-
-
-
-  background: linear-gradient(
-
-    110deg,
-
-    #666,
-
-    #fff,
-
-    #aaa,
-
-    #fff,
-
-    #666
-
-  );
+  letter-spacing: 12px;
 
 
 
-  -webkit-background-clip: text;
-
-  background-clip: text;
-
-  color: transparent;
+  color: #ffffff;
 
 
 
   text-shadow:
 
-    0 0 35px rgba(255,255,255,.13);
+    0 0 5px #ffffff,
+
+    0 0 18px rgba(255,255,255,0.35);
 
 }
 
 
 
-.edition {
+.brand-line {
 
-  color: #aaa;
+  width: 100px;
 
-  font-family: Georgia, serif;
+  height: 1px;
 
-  font-size: 16px;
+  background: #777;
 
-  letter-spacing: 7px;
+  margin: 22px auto;
+
+}
+
+
+
+.subtitle {
+
+  color: #999;
+
+  font-size: 10px;
+
+  letter-spacing: 5px;
+
+  text-transform: uppercase;
 
 }
 
@@ -324,15 +162,13 @@ header {
 
 .collaborator {
 
-  margin-top: 30px;
-
-
+  margin-top: 22px;
 
   color: #666;
 
-  font-size: 9px;
+  font-size: 10px;
 
-  letter-spacing: 4px;
+  letter-spacing: 3px;
 
   text-transform: uppercase;
 
@@ -342,83 +178,59 @@ header {
 
 .collaborator strong {
 
-  color: #ddd;
+  color: #d8d8d8;
 
-  font-weight: 400;
-
-}
-
-
-
-/* STATS */
-
-
-
-.stats {
-
-  display: grid;
-
-  grid-template-columns: repeat(4, 1fr);
-
-
-
-  border: 1px solid var(--border);
-
-  border-radius: 16px;
-
-
-
-  overflow: hidden;
-
-  background: rgba(255,255,255,.025);
+  font-weight: normal;
 
 }
 
 
 
-.stat {
+/* =========================
 
-  padding: 25px 10px;
+  MENU
 
-  text-align: center;
+========================= */
 
 
 
-  border-right: 1px solid rgba(255,255,255,.10);
+.menu {
+
+  width: 90%;
+
+  max-width: 900px;
+
+  margin: 15px auto 45px;
+
+
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 35px;
+
+
+
+  border-top: 1px solid #1d1d1d;
+
+  border-bottom: 1px solid #1d1d1d;
+
+
+
+  padding: 16px;
 
 }
 
 
 
-.stat:last-child {
-
-  border-right: none;
-
-}
-
-
-
-.stat-icon {
-
-  color: #ddd;
-
-  font-size: 17px;
-
-  margin-bottom: 8px;
-
-}
-
-
-
-.stat span {
-
-  display: block;
-
-
+.menu a {
 
   color: #777;
 
-  font-size: 8px;
+  text-decoration: none;
+
+  font-size: 9px;
 
   letter-spacing: 3px;
 
@@ -428,125 +240,45 @@ header {
 
 
 
-.stat strong {
+.menu a:hover {
 
-  display: block;
-
-
-
-  margin-top: 6px;
-
-
-
-  font-family: Georgia, serif;
-
-  font-size: 25px;
-
-  font-weight: 400;
-
-
-
-  color: white;
+  color: #fff;
 
 }
 
 
 
-/* PROMPT */
+/* =========================
+
+  CONTAINER
+
+========================= */
 
 
 
-.prompt {
+.container {
 
-  position: relative;
+  width: 90%;
 
+  max-width: 1000px;
 
-
-  margin: 42px 0 22px;
-
-  min-height: 480px;
-
-
-
-  border: 1px solid rgba(220,220,220,.30);
-
-  border-radius: 20px;
-
-
-
-  overflow: hidden;
-
-
-
-  background: #070707;
-
-
-
-  box-shadow:
-
-    0 30px 90px rgba(0,0,0,.8);
+  margin: auto;
 
 }
 
 
 
-.prompt::before {
+/* =========================
 
-  content: "";
+  SECTION TITLE
 
-
-
-  position: absolute;
-
-  inset: 0;
+========================= */
 
 
 
-  background:
+.section-title {
 
-    linear-gradient(
-
-      125deg,
-
-      rgba(255,255,255,.045),
-
-      transparent 45%
-
-    );
-
-
-
-  pointer-events: none;
-
-}
-
-
-
-.prompt-content {
-
-  position: relative;
-
-  z-index: 2;
-
-
-
-  width: 58%;
-
-  padding: 58px;
-
-}
-
-
-
-.number {
-
-  color: #666;
-
-  font-size: 9px;
-
-  letter-spacing: 4px;
-
-
+  text-align: center;
 
   margin-bottom: 28px;
 
@@ -554,65 +286,942 @@ header {
 
 
 
-.prompt h2 {
+.section-title span {
 
-  font-family: Georgia, "Times New Roman", serif;
+  color: #666;
 
+  font-size: 9px;
 
+  letter-spacing: 4px;
 
-  font-size: clamp(48px, 6vw, 76px);
-
-  font-weight: 400;
-
-
-
-  line-height: .9;
-
-  letter-spacing: 2px;
+  text-transform: uppercase;
 
 }
 
 
 
-.line {
+.section-title h2 {
 
-  width: 48px;
+  margin-top: 10px;
+
+
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 34px;
+
+  font-weight: normal;
+
+  letter-spacing: 4px;
+
+
+
+  color: #ddd;
+
+}
+
+
+
+/* =========================
+
+  PROMPT CARD
+
+========================= */
+
+
+
+.prompt-card {
+
+  position: relative;
+
+
+
+  background: #080808;
+
+
+
+  border: 1px solid #292929;
+
+  border-radius: 18px;
+
+
+
+  padding: 38px;
+
+
+
+  margin-bottom: 28px;
+
+
+
+  overflow: hidden;
+
+
+
+  box-shadow:
+
+    0 20px 60px rgba(0,0,0,0.7);
+
+}
+
+
+
+.prompt-card::before {
+
+  content: "";
+
+
+
+  position: absolute;
+
+
+
+  top: 0;
+
+  left: 0;
+
+
+
+  width: 100%;
 
   height: 1px;
 
 
 
-  background: #aaa;
+  background: linear-gradient(
+
+    90deg,
+
+    transparent,
+
+    #ffffff,
+
+    #555,
+
+    transparent
+
+  );
 
 
 
-  margin: 28px 0 22px;
+  opacity: 0.7;
 
 }
 
 
 
-.description {
+.prompt-number {
 
-  max-width: 440px;
+  color: #555;
+
+  font-size: 9px;
+
+  letter-spacing: 4px;
+
+  margin-bottom: 20px;
+
+}
 
 
+
+.prompt-title {
+
+  font-family: Georgia, "Times New Roman", serif;
+
+
+
+  font-size: 40px;
+
+  font-weight: normal;
+
+
+
+  letter-spacing: 2px;
+
+
+
+  color: #f1f1f1;
+
+
+
+  margin-bottom: 18px;
+
+}
+
+
+
+.prompt-line {
+
+  width: 45px;
+
+  height: 1px;
+
+  background: #aaa;
+
+  margin-bottom: 20px;
+
+}
+
+
+
+.prompt-text {
 
   color: #999;
 
 
 
-  font-family: Georgia, serif;
+  font-family: Georgia, "Times New Roman", serif;
 
 
 
-  font-size: 17px;
+  font-size: 16px;
 
-  line-height: 1.65;
+
+
+  line-height: 1.7;
+
+
+
+  margin-bottom: 25px;
 
 }
 
 
 
-/* BUTTON */
+/* =========================
 
+  PROMPT BOX
+
+========================= */
+
+
+
+.prompt-box {
+
+  background: #030303;
+
+
+
+  border: 1px solid #202020;
+
+
+
+  border-radius: 10px;
+
+
+
+  padding: 20px;
+
+
+
+  color: #aaa;
+
+
+
+  font-size: 12px;
+
+
+
+  line-height: 1.7;
+
+
+
+  margin-bottom: 22px;
+
+}
+
+
+
+/* =========================
+
+  BOTÃO
+
+========================= */
+
+
+
+.copy-button {
+
+
+
+  width: 100%;
+
+
+
+  padding: 16px;
+
+
+
+  background: #050505;
+
+
+
+  color: #eeeeee;
+
+
+
+  border: 1px solid #777;
+
+
+
+  border-radius: 8px;
+
+
+
+  cursor: pointer;
+
+
+
+  font-size: 10px;
+
+
+
+  letter-spacing: 4px;
+
+
+
+  text-transform: uppercase;
+
+
+
+  transition: all 0.3s ease;
+
+}
+
+
+
+.copy-button:hover {
+
+
+
+  background: #eeeeee;
+
+
+
+  color: #050505;
+
+
+
+  border-color: #ffffff;
+
+
+
+}
+
+
+
+/* =========================
+
+  CARDS INFERIORES
+
+========================= */
+
+
+
+.features {
+
+
+
+  display: grid;
+
+
+
+  grid-template-columns: repeat(3, 1fr);
+
+
+
+  gap: 15px;
+
+
+
+  margin: 35px 0 60px;
+
+}
+
+
+
+.feature {
+
+
+
+  background: #080808;
+
+
+
+  border: 1px solid #1e1e1e;
+
+
+
+  border-radius: 12px;
+
+
+
+  padding: 25px 15px;
+
+
+
+  text-align: center;
+
+}
+
+
+
+.feature-icon {
+
+
+
+  font-size: 20px;
+
+
+
+  color: #ccc;
+
+
+
+  margin-bottom: 12px;
+
+}
+
+
+
+.feature-title {
+
+
+
+  color: #ddd;
+
+
+
+  font-size: 9px;
+
+
+
+  letter-spacing: 2px;
+
+
+
+  text-transform: uppercase;
+
+}
+
+
+
+.feature-text {
+
+
+
+  color: #666;
+
+
+
+  font-size: 9px;
+
+
+
+  margin-top: 7px;
+
+
+
+}
+
+
+
+/* =========================
+
+  FOOTER
+
+========================= */
+
+
+
+footer {
+
+
+
+  border-top: 1px solid #171717;
+
+
+
+  text-align: center;
+
+
+
+  padding: 28px 20px 40px;
+
+
+
+  color: #444;
+
+
+
+  font-size: 8px;
+
+
+
+  letter-spacing: 3px;
+
+
+
+  text-transform: uppercase;
+
+}
+
+
+
+/* =========================
+
+  CELULAR
+
+========================= */
+
+
+
+@media (max-width: 650px) {
+
+
+
+  .header {
+
+    padding-top: 50px;
+
+  }
+
+
+
+  .brand {
+
+    font-size: 42px;
+
+    letter-spacing: 7px;
+
+  }
+
+
+
+  .menu {
+
+    gap: 18px;
+
+  }
+
+
+
+  .menu a {
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
+
+  }
+
+
+
+  .prompt-card {
+
+    padding: 27px 22px;
+
+  }
+
+
+
+  .prompt-title {
+
+    font-size: 34px;
+
+  }
+
+
+
+  .features {
+
+    grid-template-columns: 1fr;
+
+  }
+
+
+
+}
+
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<header class="header">
+
+
+
+  <div class="brand">
+
+    LUXE LAB
+
+  </div>
+
+
+
+  <div class="brand-line"></div>
+
+
+
+  <div class="subtitle">
+
+    Black Silver Collection
+
+  </div>
+
+
+
+  <div class="collaborator">
+
+    Colaboradora
+
+    <strong>@VUU_EMMY</strong>
+
+  </div>
+
+
+
+</header>
+
+
+
+
+
+<nav class="menu">
+
+
+
+  <a href="#">Início</a>
+
+
+
+  <a href="#prompts">
+
+    Prompts
+
+  </a>
+
+
+
+  <a href="#exclusivos">
+
+    Exclusivos
+
+  </a>
+
+
+
+  <a href="#sobre">
+
+    Sobre
+
+  </a>
+
+
+
+</nav>
+
+
+
+
+
+<main class="container" id="prompts">
+
+
+
+  <div class="section-title">
+
+
+
+    <span>
+
+      Luxe Lab Collection
+
+    </span>
+
+
+
+    <h2>
+
+      PROMPTS EXCLUSIVOS
+
+    </h2>
+
+
+
+  </div>
+
+
+
+
+
+  <article class="prompt-card">
+
+
+
+    <div class="prompt-number">
+
+      COLLECTION Nº 001
+
+    </div>
+
+
+
+    <h3 class="prompt-title">
+
+      PROMPT REALISTA
+
+    </h3>
+
+
+
+    <div class="prompt-line"></div>
+
+
+
+    <p class="prompt-text">
+
+      Crie uma imagem ultra-realista, com
+
+      iluminação cinematográfica, detalhes
+
+      naturais da pele, sombras suaves,
+
+      alta definição, profundidade de campo
+
+      e aparência profissional.
+
+    </p>
+
+
+
+
+
+    <div class="prompt-box" id="prompt">
+
+
+
+      Crie uma imagem ultra-realista, com
+
+      iluminação cinematográfica, detalhes
+
+      naturais da pele, sombras suaves,
+
+      alta definição, profundidade de campo
+
+      e aparência profissional.
+
+
+
+    </div>
+
+
+
+
+
+    <button
+
+      class="copy-button"
+
+      onclick="copiarPrompt()"
+
+    >
+
+      ⧉ &nbsp; COPIAR PROMPT
+
+    </button>
+
+
+
+  </article>
+
+
+
+
+
+  <section class="features" id="exclusivos">
+
+
+
+    <div class="feature">
+
+
+
+      <div class="feature-icon">
+
+        ◇
+
+      </div>
+
+
+
+      <div class="feature-title">
+
+        Qualidade Premium
+
+      </div>
+
+
+
+      <div class="feature-text">
+
+        Detalhes em alta definição
+
+      </div>
+
+
+
+    </div>
+
+
+
+
+
+    <div class="feature">
+
+
+
+      <div class="feature-icon">
+
+        ✦
+
+      </div>
+
+
+
+      <div class="feature-title">
+
+        Curadoria Luxe
+
+      </div>
+
+
+
+      <div class="feature-text">
+
+        Prompts selecionados
+
+      </div>
+
+
+
+    </div>
+
+
+
+
+
+    <div class="feature">
+
+
+
+      <div class="feature-icon">
+
+        ♢
+
+      </div>
+
+
+
+      <div class="feature-title">
+
+        Black Silver
+
+      </div>
+
+
+
+      <div class="feature-text">
+
+        Exclusividade em cada detalhe
+
+      </div>
+
+
+
+    </div>
+
+
+
+  </section>
+
+
+
+</main>
+
+
+
+
+
+<footer id="sobre">
+
+
+
+  LUXE LAB · BLACK SILVER ·
+
+  COLABORADORA @VUU_EMMY
+
+
+
+</footer>
+
+
+
+
+
+<script>
+
+
+
+function copiarPrompt() {
+
+
+
+  const texto =
+
+    document.getElementById("prompt").innerText;
+
+
+
+  navigator.clipboard.writeText(texto)
+
+    .then(function() {
+
+
+
+      alert("Prompt copiado! ✦");
+
+
+
+    })
+
+    .catch(function() {
+
+
+
+      alert("Não foi possível copiar o prompt.");
+
+
+
+    });
+
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
