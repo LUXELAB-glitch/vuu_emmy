@@ -18,13 +18,69 @@
 
 
 
+:root{
+
+--pink:#e58baa;
+
+--pink2:#ffbfd0;
+
+--silver:#ddd;
+
+--dark:#050505;
+
+--line:#292329
+
+}
+
+
+
+html{scroll-behavior:smooth}
+
+
+
 body{
 
-background:#020202;
+background:var(--dark);
 
 color:#eee;
 
-font-family:Arial,Helvetica,sans-serif
+font-family:Arial,Helvetica,sans-serif;
+
+overflow-x:hidden
+
+}
+
+
+
+body:before{
+
+content:"";
+
+position:fixed;
+
+inset:0;
+
+pointer-events:none;
+
+background:
+
+radial-gradient(circle at 15% 20%,#c75f7d10,transparent 25%),
+
+radial-gradient(circle at 85% 70%,#ffffff08,transparent 25%);
+
+animation:bg 8s ease-in-out infinite alternate;
+
+z-index:-2
+
+}
+
+
+
+@keyframes bg{
+
+from{transform:scale(1);opacity:.6}
+
+to{transform:scale(1.12);opacity:1}
 
 }
 
@@ -42,11 +98,59 @@ margin:auto
 
 
 
+.particle{
+
+position:fixed;
+
+width:2px;
+
+height:2px;
+
+background:#f2aec3;
+
+border-radius:50%;
+
+opacity:.5;
+
+pointer-events:none;
+
+animation:float 7s linear infinite;
+
+z-index:-1
+
+}
+
+
+
+.p1{left:10%;top:80%;animation-delay:0s}
+
+.p2{left:25%;top:60%;animation-delay:2s}
+
+.p3{left:45%;top:90%;animation-delay:4s}
+
+.p4{left:70%;top:70%;animation-delay:1s}
+
+.p5{left:90%;top:85%;animation-delay:3s}
+
+
+
+@keyframes float{
+
+0%{transform:translateY(0);opacity:0}
+
+20%{opacity:.7}
+
+100%{transform:translateY(-500px);opacity:0}
+
+}
+
+
+
 header{
 
 padding:28px 0;
 
-border-bottom:1px solid #282027
+border-bottom:1px solid var(--line)
 
 }
 
@@ -66,13 +170,47 @@ align-items:center
 
 .logo{
 
-font:25px Georgia,serif;
+font:normal 26px Georgia,serif;
 
-letter-spacing:7px;
+letter-spacing:8px;
 
-color:#f1d9e2;
+color:#fff;
 
-text-shadow:0 0 15px #c45d83
+position:relative
+
+}
+
+
+
+.logo:after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+bottom:-8px;
+
+width:0;
+
+height:1px;
+
+background:var(--pink);
+
+animation:line 3s ease infinite
+
+}
+
+
+
+@keyframes line{
+
+0%{width:0}
+
+50%{width:100%}
+
+100%{width:0}
 
 }
 
@@ -82,9 +220,9 @@ text-shadow:0 0 15px #c45d83
 
 font-size:8px;
 
-letter-spacing:3px;
+letter-spacing:4px;
 
-color:#765563;
+color:#80606c;
 
 text-transform:uppercase
 
@@ -96,11 +234,11 @@ text-transform:uppercase
 
 display:grid;
 
-grid-template-columns:1fr 1fr;
+grid-template-columns:1.05fr .95fr;
 
-min-height:540px;
+min-height:600px;
 
-border-bottom:1px solid #282027
+border-bottom:1px solid var(--line)
 
 }
 
@@ -114,7 +252,19 @@ flex-direction:column;
 
 justify-content:center;
 
-padding:55px 50px 55px 0
+padding:60px 60px 60px 0;
+
+animation:enter 1s ease both
+
+}
+
+
+
+@keyframes enter{
+
+from{opacity:0;transform:translateY(30px)}
+
+to{opacity:1;transform:translateY(0)}
 
 }
 
@@ -122,11 +272,11 @@ padding:55px 50px 55px 0
 
 .collection-number{
 
-font-size:9px;
+font-size:8px;
 
-letter-spacing:5px;
+letter-spacing:6px;
 
-color:#765563;
+color:var(--pink);
 
 margin-bottom:30px
 
@@ -136,23 +286,45 @@ margin-bottom:30px
 
 .hero-title{
 
-font:normal clamp(58px,8vw,105px) Georgia,serif;
+font:normal clamp(62px,9vw,115px) Georgia,serif;
 
-line-height:.82;
+line-height:.78;
 
-letter-spacing:3px;
+letter-spacing:-3px;
 
-color:#f5edf0
+background:linear-gradient(
+
+90deg,
+
+#fff,
+
+#999,
+
+#fff,
+
+var(--pink2),
+
+#fff
+
+);
+
+background-size:300% auto;
+
+-webkit-background-clip:text;
+
+background-clip:text;
+
+color:transparent;
+
+animation:metal 5s linear infinite
 
 }
 
 
 
-.hero-title span{
+@keyframes metal{
 
-color:#cf7395;
-
-text-shadow:0 0 25px #9d3f6222
+to{background-position:300% center}
 
 }
 
@@ -160,25 +332,25 @@ text-shadow:0 0 25px #9d3f6222
 
 .hero-line{
 
-width:85px;
+width:120px;
 
 height:1px;
 
-margin:35px 0 25px;
+margin:40px 0;
 
-background:linear-gradient(90deg,#8b3d59,#f1b5c9)
+background:var(--pink);
+
+box-shadow:0 0 15px var(--pink);
+
+animation:pulse 2s infinite
 
 }
 
 
 
-.hero-description{
+@keyframes pulse{
 
-max-width:390px;
-
-font:16px/1.7 Georgia,serif;
-
-color:#927581
+50%{box-shadow:0 0 30px var(--pink)}
 
 }
 
@@ -186,13 +358,11 @@ color:#927581
 
 .signature{
 
-margin-top:35px;
-
 font-size:8px;
 
-letter-spacing:3px;
+letter-spacing:4px;
 
-color:#614550;
+color:#68505a;
 
 text-transform:uppercase
 
@@ -202,7 +372,7 @@ text-transform:uppercase
 
 .signature strong{
 
-color:#d992ab;
+color:var(--pink2);
 
 font-weight:normal
 
@@ -214,47 +384,73 @@ font-weight:normal
 
 position:relative;
 
-border-left:1px solid #282027;
+display:flex;
+
+align-items:center;
+
+justify-content:center;
 
 overflow:hidden;
 
-background:#050304
+border-left:1px solid var(--line);
+
+background:#040304
 
 }
 
 
 
-.hero-right:before{
+.visual{
+
+position:relative;
+
+width:300px;
+
+height:390px;
+
+border:1px solid #7e4057;
+
+background:
+
+linear-gradient(135deg,#080608,#180a11,#080608);
+
+box-shadow:
+
+0 0 80px #d66c8c20,
+
+inset 0 0 70px #000;
+
+animation:visual 5s ease-in-out infinite
+
+}
+
+
+
+@keyframes visual{
+
+0%,100%{transform:translateY(0) rotate(0)}
+
+50%{transform:translateY(-10px) rotate(.5deg)}
+
+}
+
+
+
+.visual:before{
 
 content:"";
 
 position:absolute;
 
-width:300px;
+inset:18px;
 
-height:300px;
-
-border-radius:50%;
-
-top:50%;
-
-left:50%;
-
-transform:translate(-50%,-50%);
-
-border:1px solid #7e3b54;
-
-box-shadow:
-
-0 0 80px #9e466522,
-
-inset 0 0 60px #9e466511
+border:1px solid #d98da722
 
 }
 
 
 
-.hero-right:after{
+.visual:after{
 
 content:"LUXE LAB";
 
@@ -266,87 +462,99 @@ left:50%;
 
 transform:translate(-50%,-50%);
 
-font:normal 55px Georgia,serif;
+font:normal 42px Georgia,serif;
 
-letter-spacing:8px;
+letter-spacing:6px;
 
 white-space:nowrap;
 
-color:#12070b;
+color:#12080d;
 
 text-shadow:
 
-1px 1px 0 #bd6a88,
+1px 1px 0 #e395af,
 
--1px -1px 0 #3b1827;
+-1px -1px 0 #4b2232;
 
-animation:lux 5s ease-in-out infinite
-
-}
-
-
-
-@keyframes lux{
-
-0%,100%{opacity:.7}
-
-50%{opacity:1;letter-spacing:11px}
+animation:letter 4s ease-in-out infinite
 
 }
 
 
 
-.hero-right .frame{
+@keyframes letter{
+
+50%{
+
+transform:translate(-50%,-50%) scale(1.05);
+
+text-shadow:
+
+0 0 25px #d9799944,
+
+1px 1px 0 #f0a9bf
+
+}
+
+}
+
+
+
+.visual span{
 
 position:absolute;
 
-inset:45px;
+bottom:35px;
 
-border:1px solid #39232d
+left:35px;
 
-}
+font-size:7px;
 
+letter-spacing:5px;
 
-
-.hero-right .frame:before,
-
-.hero-right .frame:after{
-
-content:"";
-
-position:absolute;
-
-width:45px;
-
-height:1px;
-
-background:#d98ba5;
-
-top:-1px
+color:#d994ac
 
 }
 
 
 
-.hero-right .frame:before{left:20px}
-
-.hero-right .frame:after{right:20px}
-
-
-
-.frame i{
+.shine{
 
 position:absolute;
 
-width:1px;
+top:-20%;
 
-height:45px;
+left:-50%;
 
-background:#d98ba5;
+width:30%;
 
-bottom:20px;
+height:140%;
 
-right:-1px
+background:linear-gradient(
+
+90deg,
+
+transparent,
+
+#fff5,
+
+transparent
+
+);
+
+transform:rotate(18deg);
+
+animation:shine 4s infinite
+
+}
+
+
+
+@keyframes shine{
+
+0%{left:-50%}
+
+60%,100%{left:130%}
 
 }
 
@@ -362,7 +570,7 @@ align-items:center;
 
 padding:25px 0;
 
-border-bottom:1px solid #282027
+border-bottom:1px solid var(--line)
 
 }
 
@@ -386,7 +594,7 @@ text-transform:uppercase
 
 font:14px Georgia,serif;
 
-color:#d992ab
+color:var(--pink)
 
 }
 
@@ -394,7 +602,9 @@ color:#d992ab
 
 .prompts-header{
 
-padding:70px 0 30px
+padding:75px 0 35px;
+
+text-align:center
 
 }
 
@@ -404,9 +614,9 @@ padding:70px 0 30px
 
 font-size:8px;
 
-letter-spacing:5px;
+letter-spacing:6px;
 
-color:#765563;
+color:var(--pink);
 
 text-transform:uppercase
 
@@ -416,11 +626,17 @@ text-transform:uppercase
 
 .prompts-header h2{
 
-margin-top:14px;
+margin-top:15px;
 
-font:normal 42px Georgia,serif;
+font:normal 52px Georgia,serif
 
-letter-spacing:2px
+}
+
+
+
+.prompts-header h2 span{
+
+color:var(--pink)
 
 }
 
@@ -428,15 +644,51 @@ letter-spacing:2px
 
 .prompt-card{
 
+position:relative;
+
 display:grid;
 
-grid-template-columns:110px 1fr;
+grid-template-columns:100px 1fr;
 
-padding:40px 0;
+padding:45px 0;
 
-border-top:1px solid #6a354a;
+border-top:1px solid #754057;
 
-border-bottom:1px solid #282027
+border-bottom:1px solid var(--line);
+
+transition:.4s
+
+}
+
+
+
+.prompt-card:hover{
+
+padding-left:12px;
+
+border-top-color:var(--pink)
+
+}
+
+
+
+.prompt-card:before{
+
+content:"";
+
+position:absolute;
+
+top:-1px;
+
+left:0;
+
+width:70px;
+
+height:1px;
+
+background:var(--pink);
+
+box-shadow:0 0 12px var(--pink)
 
 }
 
@@ -444,9 +696,11 @@ border-bottom:1px solid #282027
 
 .prompt-index{
 
-font:28px Georgia,serif;
+font:30px Georgia,serif;
 
-color:#bd6685
+color:var(--pink);
+
+text-align:center
 
 }
 
@@ -454,9 +708,11 @@ color:#bd6685
 
 .prompt-info{
 
-padding-left:25px;
+padding-left:28px;
 
-border-left:1px solid #282027
+border-left:1px solid var(--line);
+
+text-align:center
 
 }
 
@@ -464,7 +720,7 @@ border-left:1px solid #282027
 
 .prompt-info h3{
 
-font:normal 35px Georgia,serif;
+font:normal 38px Georgia,serif;
 
 letter-spacing:2px
 
@@ -480,7 +736,7 @@ font-size:8px;
 
 letter-spacing:4px;
 
-color:#765563;
+color:#80606c;
 
 text-transform:uppercase
 
@@ -490,31 +746,21 @@ text-transform:uppercase
 
 .prompt-box{
 
-padding:22px;
+padding:24px;
 
-margin-bottom:15px;
+margin-bottom:16px;
 
-background:#060406;
+background:#070607;
 
-border:1px solid #302029;
+border:1px solid #332630;
 
-color:#9a7d87;
+color:#a88b96;
 
 font-size:12px;
 
-line-height:1.7;
+line-height:1.8;
 
-transition:.3s
-
-}
-
-
-
-.prompt-box:hover{
-
-border-color:#784058;
-
-box-shadow:0 0 20px #8c3e5814
+text-align:center
 
 }
 
@@ -522,21 +768,23 @@ box-shadow:0 0 20px #8c3e5814
 
 .copy-button{
 
-padding:15px 25px;
+position:relative;
 
-border:1px solid #d99ab0;
+overflow:hidden;
 
-background:#e7c5d0;
+padding:16px 28px;
 
-color:#16080e;
+background:#e7c5d1;
+
+border:1px solid #f0afc5;
+
+color:#17090f;
 
 font-size:8px;
 
 font-weight:bold;
 
 letter-spacing:3px;
-
-text-transform:uppercase;
 
 cursor:pointer;
 
@@ -548,9 +796,43 @@ transition:.3s
 
 .copy-button:hover{
 
-background:#d27697;
+background:#ffabc5;
 
-box-shadow:0 0 20px #c45c7d55
+box-shadow:0 0 30px #d57c9d66;
+
+transform:translateY(-2px)
+
+}
+
+
+
+.copy-button:after{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:-100%;
+
+width:60%;
+
+height:100%;
+
+background:#fff8;
+
+transform:skewX(-20deg);
+
+transition:.5s
+
+}
+
+
+
+.copy-button:hover:after{
+
+left:140%
 
 }
 
@@ -562,11 +844,11 @@ display:grid;
 
 grid-template-columns:repeat(3,1fr);
 
-margin:55px 0;
+margin:60px 0;
 
-border-top:1px solid #282027;
+border-top:1px solid var(--line);
 
-border-bottom:1px solid #282027
+border-bottom:1px solid var(--line)
 
 }
 
@@ -574,11 +856,23 @@ border-bottom:1px solid #282027
 
 .detail{
 
-padding:30px 20px;
+padding:35px 20px;
 
 text-align:center;
 
-border-right:1px solid #282027
+border-right:1px solid var(--line);
+
+transition:.4s
+
+}
+
+
+
+.detail:hover{
+
+background:#d77b9910;
+
+transform:translateY(-5px)
 
 }
 
@@ -594,9 +888,19 @@ border-right:0
 
 .detail-number{
 
-font:24px Georgia,serif;
+font:26px Georgia,serif;
 
-color:#c87594
+color:var(--pink);
+
+animation:number 2s infinite alternate
+
+}
+
+
+
+@keyframes number{
+
+to{text-shadow:0 0 15px var(--pink)}
 
 }
 
@@ -604,13 +908,13 @@ color:#c87594
 
 .detail-text{
 
-margin-top:8px;
+margin-top:9px;
 
 font-size:8px;
 
 letter-spacing:3px;
 
-color:#765563;
+color:#745662;
 
 text-transform:uppercase
 
@@ -620,21 +924,29 @@ text-transform:uppercase
 
 footer{
 
-padding:30px 0;
-
-border-top:1px solid #282027;
-
 display:flex;
 
 justify-content:space-between;
 
+padding:32px 0;
+
+border-top:1px solid var(--line);
+
 font-size:8px;
 
-letter-spacing:3px;
+letter-spacing:4px;
 
-color:#624651;
+color:#604751;
 
 text-transform:uppercase
+
+}
+
+
+
+footer span:last-child{
+
+color:var(--pink)
 
 }
 
@@ -658,7 +970,7 @@ grid-template-columns:1fr
 
 .hero-left{
 
-padding:65px 0 45px
+padding:65px 0 55px
 
 }
 
@@ -666,39 +978,31 @@ padding:65px 0 45px
 
 .hero-right{
 
-height:330px;
+height:410px;
 
 border-left:0;
 
-border-top:1px solid #282027
+border-top:1px solid var(--line)
 
 }
 
 
 
-.hero-right:before{
+.visual{
 
-width:230px;
+width:245px;
 
-height:230px
+height:320px
 
 }
 
 
 
-.hero-right:after{
+.visual:after{
 
 font-size:32px;
 
-letter-spacing:5px
-
-}
-
-
-
-.hero-right .frame{
-
-inset:30px
+letter-spacing:4px
 
 }
 
@@ -717,6 +1021,24 @@ text-align:center
 .identity-right{
 
 margin-top:10px
+
+}
+
+
+
+.prompts-header{
+
+padding-top:60px;
+
+text-align:center
+
+}
+
+
+
+.prompts-header h2{
+
+font-size:44px
 
 }
 
@@ -742,7 +1064,17 @@ margin-bottom:20px
 
 padding-left:0;
 
-border-left:0
+border-left:0;
+
+text-align:center
+
+}
+
+
+
+.prompt-box{
+
+text-align:center
 
 }
 
@@ -760,7 +1092,7 @@ grid-template-columns:1fr
 
 border-right:0;
 
-border-bottom:1px solid #282027
+border-bottom:1px solid var(--line)
 
 }
 
@@ -780,7 +1112,7 @@ display:block;
 
 text-align:center;
 
-line-height:2
+line-height:2.5
 
 }
 
@@ -795,6 +1127,18 @@ line-height:2
 
 
 <body>
+
+
+
+<div class="particle p1"></div>
+
+<div class="particle p2"></div>
+
+<div class="particle p3"></div>
+
+<div class="particle p4"></div>
+
+<div class="particle p5"></div>
 
 
 
@@ -836,7 +1180,7 @@ LUXE LAB / 001
 
 LUXE<br>
 
-<span>LAB</span>
+LAB
 
 </h1>
 
@@ -846,21 +1190,9 @@ LUXE<br>
 
 
 
-<p class="hero-description">
-
-Uma coleção exclusiva de criações
-
-digitais desenvolvidas com precisão,
-
-estética e identidade.
-
-</p>
-
-
-
 <div class="signature">
 
-Colaboradora <strong>@VUU_EMMY</strong>
+COLABORADORA <strong>@VUU_EMMY</strong>
 
 </div>
 
@@ -872,7 +1204,17 @@ Colaboradora <strong>@VUU_EMMY</strong>
 
 <div class="hero-right">
 
-<div class="frame"><i></i></div>
+
+
+<div class="visual">
+
+<div class="shine"></div>
+
+<span>PROMPTS</span>
+
+</div>
+
+
 
 </div>
 
@@ -908,9 +1250,15 @@ Luxe Lab / Curated Collection
 
 <section class="prompts-header">
 
+
+
 <small>Exclusive Archive</small>
 
-<h2>Prompts</h2>
+
+
+<h2>Prompts <span>Exclusivos</span></h2>
+
+
 
 </section>
 
@@ -924,7 +1272,11 @@ Luxe Lab / Curated Collection
 
 
 
-<div class="prompt-index">01</div>
+<div class="prompt-index">
+
+01
+
+</div>
 
 
 
@@ -944,7 +1296,11 @@ Luxe Lab Collection
 
 
 
-<div class="prompt-box" id="prompt">Crie uma imagem ultra-realista, com iluminação cinematográfica, detalhes naturais da pele, sombras suaves, alta definição, profundidade de campo e aparência profissional.</div>
+<div class="prompt-box" id="prompt">
+
+Crie uma imagem ultra-realista, com iluminação cinematográfica, detalhes naturais da pele, sombras suaves, alta definição, profundidade de campo e aparência profissional.
+
+</div>
 
 
 
@@ -1008,11 +1364,15 @@ COPIAR PROMPT
 
 <footer>
 
+
+
 <span>LUXE LAB</span>
 
 <span>PRIVATE COLLECTION</span>
 
 <span>@VUU_EMMY</span>
+
+
 
 </footer>
 
@@ -1026,11 +1386,15 @@ COPIAR PROMPT
 
 function copiarPrompt(){
 
+
+
 var texto=document.getElementById("prompt").innerText;
+
+
 
 if(navigator.clipboard){
 
-navigator.clipboard.writeText(texto)
+navigator.clipboard.writeText(texto);
 
 }else{
 
@@ -1044,11 +1408,15 @@ area.select();
 
 document.execCommand("copy");
 
-document.body.removeChild(area)
+document.body.removeChild(area);
 
 }
 
-alert("Prompt copiado!")
+
+
+alert("Prompt copiado!");
+
+
 
 }
 
